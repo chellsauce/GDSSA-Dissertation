@@ -107,34 +107,35 @@ The modelling stage examined associations between crime density and the selected
 The analysis included:
 
 - Ordinary Least Squares (OLS) regression as a baseline model.
-- Spatial Error Model (SEM) to account for spatial dependence in the error structure.
+- Spatial Error Model (SEM) and Spatial Lag Model (SLM) to account for spatial dependence in the error structure.
 - Queen contiguity spatial weights to represent neighbourhood relationships between LSOAs.
 - Model comparison using goodness-of-fit and information criteria.
 - Residual spatial autocorrelation assessment.
 
-The modelling process also considered multicollinearity when selecting explanatory variables. For example, the Employment Deprivation Rank was excluded because of its strong correlation with the Income Deprivation Rank.
+From the table below, OLS is not adequate enough to account for the spatial dependence, since the residual Moran's I is quite large. Then the spatial regression models, SLM and SEM, were deployed to see if they better represent for spatial dependence. Although not too different, SEM was selected as it gave smaller residuals.
 
 <div align="center">
   <img src="folders/images/model_comparison2.png" alt="Regression Models comp" width="800">
   <h4>Figure 5 - Comparison between Regression Models</h4>
 </div>
 
-<br>
+### Model Diagnostics for Blockwise Models
 
-### Model Diagnostics
+To determine whether built environment, socioeconomic factors, or combinations of both gave significant influence to the crime density, SEM was applied to each domain: built-environment only, socioeconomic only, and combined, with control variable as baseline.
 
-Model diagnostics were used to assess the extent to which spatial dependence remained after regression modelling.
-
-Moran's I was used to examine spatial autocorrelation in the model residuals, alongside comparisons of model performance.
+Moran's I was used to examine spatial autocorrelation in the model residuals, alongside comparisons of other metrics.
 
 <div align="center">
   <img src="folders/images/model_comparison_blockwise.png" alt="Blockwise Models comp" width="800">
   <h4>Figure 6 - Comparison between Blockwise Models</h4>
 </div>
 
-<br>
+From the figure above, it can be inferred that the combined model has the most improved metrics. Then to evaluate influence of each variable, standardized coefficient was estimated from the combined model.
 
-
+<div align="center">
+  <img src="folders/images/coefficient_std.png" alt="Standardized Coefficients" width="430">
+  <h4>Figure 7 - Standardized Coefficients of Each Explanatory Variable</h4>
+</div>
 
 ## Key Findings
 
