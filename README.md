@@ -17,7 +17,7 @@ Several study highlights:
 
 As we may know, crime is not distributed evenly across geographical areas. Differences in the built environment, land use, accessibility and socioeconomic conditions may be associated with variations in crime patterns. This project investigates the geography of recorded crime across South West England, exploring how built-environment characteristics and socioeconomic conditions are associated with crime density. Using spatial data integration, exploratory spatial analysis and spatial regression techniques, the research examines geographical patterns and accounts for spatial dependence between neighbouring areas.
 
-The analysis itself focuses on understanding these spatial associations rather than establishing causal effects study.
+The analysis itself focuses on understanding these spatial associations rather than establishing causal effects.
 
 ## Study Area
 
@@ -59,9 +59,7 @@ Exploratory analysis was conducted to understand the spatial and statistical dis
 
 #### Descriptive Statistics
 
-The descriptive statistics detail the spread of the data. You can see the descriptive stats figure on the image folder.
-
-Based on the descriptive statistics, most of the variables have high positive skewness. In order to regulate the highly irregular distribution of some variables, a variable transformation is carried out, which will be explained later.
+The descriptive statistics [descriptive statistics](folders/images/descriptive_stats.png) (click for the figure) detail the spread of the data. Based on the that, most of the variables have high positive skewness. In order to regulate the highly irregular distribution of some variables, a variable transformation is carried out, which will be explained later.
 
 #### Spatial Distribution
 
@@ -96,7 +94,7 @@ Here is the transformation result.
 
 ### Feature Selection
 
-A multicollinearity test was then carried out with Pearson correlation heatmap and IVF. The consideration for feature selection was based on those tests results, which you can check it out on the images folders.
+A multicollinearity test was then carried out with [Pearson correlation heatmap](folders/images/descriptive_stats.png) and VIF. The consideration for feature selection was based on those tests results, which you can check it out on the images folders.
 
 The independent variables selected to the dataset are POI groups (Intersection Density; Accommodation, Eating, and Drinking Density; Attractions Density; Education & Health Density; Manufacturing & Production Density; Public Infrastructure Density; Retail Density; Sport & Entertainment Density; Transport Density), Spatial Signatures subgroups (Urban Proportion & Suburban Proportion), Income Rank, and Population Density.
 
@@ -106,13 +104,13 @@ The modelling stage examined associations between crime density and the selected
 
 The analysis included:
 
-- Ordinary Least Squares (OLS) regression as a baseline model.
-- Spatial Error Model (SEM) and Spatial Lag Model (SLM) to account for spatial dependence in the error structure.
 - Queen contiguity spatial weights to represent neighbourhood relationships between LSOAs.
+- Ordinary Least Squares (OLS) regression as a baseline model.
+- Spatial Error Model (SEM) and Spatial Lag Model (SLM) as alternatives to OLS.
 - Model comparison using goodness-of-fit and information criteria.
 - Residual spatial autocorrelation assessment.
 
-From the table below, OLS is not adequate enough to account for the spatial dependence, since the residual Moran's I is quite large. Then the spatial regression models, SLM and SEM, were deployed to see if they better represent for spatial dependence. Although not too different, SEM was selected as it gave smaller residuals.
+From the figure below, OLS does not adequately account for spatial dependence, since its residual Moran's I is large (0.218). The spatial regression models, SLM and SEM, were therefore tested. The results were similar, but SEM gave smaller residual spatial autocorrelation, so it was selected for the blockwise comparison.
 
 <div align="center">
   <img src="folders/images/model_comparison2.png" alt="Regression Models comp" width="800">
@@ -139,10 +137,10 @@ From the figure above, it can be inferred that the combined model has the most i
 
 ## Key Findings
 
-- **Crime density is strongly spatially clustered.** Global Moran's I for (log-transformed) crime density is 0.7269. The LISA map shows Low-Low clusters across much of rural South West England and High-High clusters scattered along the big cities (Figure 4).
-- **OLS was not enough.** Residuals from the OLS baseline still showed significant positive spatial autocorrelation (Moran's I = 0.218), so the predictors did not capture all of the geographical structure in crime. The Spatial Error Model (SEM) fit best, with a higher log-likelihood and lower AIC, BIC and residual Moran's I than OLS.
+- **Crime density is strongly spatially clustered.** Global Moran's I for (log-transformed) crime density is 0.7269. The LISA map shows Low-Low clusters across much of rural South West England and High-High clusters scattered along the big cities (Figure 3).
+- **OLS was not enough.** Residuals from the OLS baseline still showed significant positive spatial autocorrelation (Moran's I = 0.218), so the predictors did not capture all of the geographical structure in crime. The Spatial Error Model (SEM) fit best, though SLM gave similar results; SEM was chosen for its smaller residual autocorrelation.
 - **Built-environment variables explained more variation than Income Rank alone.** Compared with the control-only model, adding the built-environment block raised pseudo-R² from 0.59 to 0.91 (AIC 9,941.42 → 5,945.40) and reduced the spatial error coefficient from 0.74 to 0.48. Adding Income Rank alone raised pseudo-R² only to 0.64 (AIC 9,226.84). The combined model gave the best fit.
-- **Key predictors.** Public Infrastructure POI density had the largest positive standardised coefficient in the built-environment model (β = 0.33), followed by suburban proportion (β = 0.30). Once Income Rank was added, suburban proportion became the largest (β = 0.32) and Public Infrastructure POI dropped to β = 0.28, suggesting some overlap with socioeconomic variation.
+- **Key predictors.** Public Infrastructure POI density had the largest positive standardised coefficient in the built-environment model (β = 0.33), followed by suburban proportion (β = 0.30). Once Income Rank was added, suburban proportion became the largest (β = 0.32) and Public Infrastructure POI dropped to β = 0.28, suggesting some overlap with socioeconomic variation (Figure 7).
 - **Deprivation matters independently.** Income Rank had a consistent negative coefficient, meaning more deprived LSOAs were associated with higher crime density, and this persisted in the combined model.
 - **Accommodation, Eating & Drinking density** showed no statistically significant association, however it does not mean it has no relationship with crime. Its effect may overlap with other urban-intensity measures or vary by crime type.
 
@@ -162,6 +160,7 @@ From the figure above, it can be inferred that the combined model has the most i
 - **Proxy variables.** POI density measures where facilities are, not footfall, usage or opening hours, so its coefficients may partly reflect general urban intensity. Population density was a control, so coefficients are conditional on it.
 - **Spatial and temporal scope.** LSOAs may hide finer-scale variation, and results may change with a different unit (the modifiable areal unit problem). Findings apply to areas, not individuals or specific facilities. The data covers one year (2025) and one overall crime density measure, not crime types.
 - **No causal inference.** The cross-sectional design means results show associations only, and unobserved factors may contribute.
+
 **Future work:** add broader socioeconomic indicators (employment, education, housing, demographics), test other spatial units such as grids, analyse crime by category, add mobility or footfall data, and extend to multiple years.
 
 
