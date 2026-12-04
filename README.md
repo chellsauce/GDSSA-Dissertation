@@ -25,9 +25,12 @@ The study covers South West England, using Lower Layer Super Output Areas (LSOAs
 
 The initial study area contained 3,407 LSOAs. An area (the Isles of Scilly) was excluded from the modelling dataset because of its incompatibility with the Queen contiguity spatial weights specification, resulting in final 3,406 LSOAs as modelling units.
 
-<img src="folders/images/study_area.png" alt="Study Area Map" width="900">
+<div align="center">
+  <img src="folders/images/study_area.png" alt="Study Area Map" width="640">
+  <h4>Figure 1 - Study Area Map</h4>
+</div>
 
-<h4 align="center">Figure 1 - Study Area Map</h4>
+<br>
 
 ## Data Sources and Variables
 
@@ -41,6 +44,8 @@ The analysis integrates crime, built-environment and socioeconomic datasets.
 | Built environment | ONS Spatial Signatures | Represent broader urban morphology characteristics |
 | Socioeconomic conditions | IMD 2025 Income Rank | Represent income-related deprivation |
 | Population characteristics | Population density | Control variable |
+
+<br>
 
 ## Methods
 
@@ -56,31 +61,44 @@ Exploratory analysis was conducted to understand the spatial and statistical dis
 
 The descriptive statistics detail the spread of the data. You can see the descriptive stats figure on the image folder.
 
-Based on the descriptive statistics, most of the variables have high positive skewness. In order to regulate the highly irregular distribution of some variables, a variable transformation is carried out with log transformation, log(1+x), denote by log1p.
-
-Here is the transformation result.
-
-<img src="folders/images/hist_transformed2.png" alt="Exploratory analysis2" width="800">
-
-<h4 align="center">Figure 2 - POI group variables & the crime density variable before and after transformation</h4>
+Based on the descriptive statistics, most of the variables have high positive skewness. In order to regulate the highly irregular distribution of some variables, a variable transformation is carried out, which will be explained later.
 
 #### Spatial Distribution
 
 The spatial distribution of several variables is shown to identify potential patterns of geographical correspondence, which the four variables exhibited widely similar spatial distributions.
 
-<img src="folders/images/crime_public-infra_intersection_pop_density.png" alt="Four variables map" width="800">
+<div align="center">
+  <img src="folders/images/crime_public-infra_intersection_pop_density.png" alt="Four variables map" width="800">
+  <h4>Figure 2 - Spatial Distribution of Crime Density, Public Infrastructure POI Density, Intersection Density, and Population Density across South West England</h4>
+</div>
 
-<h4 align="center">Figure 3 - Spatial Distribution of Crime Density, Public Infrastructure POI Density, Intersection Density, and Population Density across South West England</h4>
+<br>
 
 Then the spatial autocorrelation of the dependent variable is visualized with LISA Map.
 
-<img src="folders/images/lisa_map-diss.png" alt="Spatial_autocorrelation" width="800">
+<div align="center">
+  <img src="folders/images/lisa_map-diss.png" alt="Spatial_autocorrelation" width="800">
+  <h4>Figure 3 - LISA Map of Crime Density</h4>
+</div>
 
-<h4 align="center">Figure 4 - LISA Map of Crime Density</h4>
+<br>
+
+#### Data Transformation
+
+As mentioned above, most of the variables have high positive skewness. A variable transformation is carried out with log transformation, log(1+x), denote by log1p.
+
+Here is the transformation result.
+
+<div align="center">
+  <img src="folders/images/hist_transformed2.png" alt="Exploratory analysis2" width="800">
+  <h4>Figure 4 - POI group variables & the crime density variable before and after transformation</h4>
+</div>
 
 ### Feature Selection
 
 A multicollinearity test was then carried out with Pearson correlation heatmap and IVF. The consideration for feature selection was based on those tests results, which you can check it out on the images folders.
+
+The independent variables selected to the dataset are POI groups (Intersection Density; Accommodation, Eating, and Drinking Density; Attractions Density; Education & Health Density; Manufacturing & Production Density; Public Infrastructure Density; Retail Density; Sport & Entertainment Density; Transport Density), Spatial Signatures subgroups (Urban Proportion & Suburban Proportion), Income Rank, and Population Density.
 
 ### Spatial Regression Modelling
 
@@ -96,9 +114,12 @@ The analysis included:
 
 The modelling process also considered multicollinearity when selecting explanatory variables. For example, the Employment Deprivation Rank was excluded because of its strong correlation with the Income Deprivation Rank.
 
-<img src="folders/images/model_comparison2.png" alt="Regression Models comp" width="800">
+<div align="center">
+  <img src="folders/images/model_comparison2.png" alt="Regression Models comp" width="800">
+  <h4>Figure 5 - Comparison between Regression Models</h4>
+</div>
 
-<h4 align="center">Figure 5 - Comparison between Regression Models</h4>
+<br>
 
 ### Model Diagnostics
 
@@ -106,9 +127,14 @@ Model diagnostics were used to assess the extent to which spatial dependence rem
 
 Moran's I was used to examine spatial autocorrelation in the model residuals, alongside comparisons of model performance.
 
-<img src="folders/images/model_comparison_blockwise.png" alt="Blockwise Models comp" width="800">
+<div align="center">
+  <img src="folders/images/model_comparison_blockwise.png" alt="Blockwise Models comp" width="800">
+  <h4>Figure 6 - Comparison between Blockwise Models</h4>
+</div>
 
-<h4 align="center">Figure 6 - Comparison between Blockwise Models</h4>
+<br>
+
+
 
 ## Key Findings
 
@@ -135,7 +161,6 @@ Moran's I was used to examine spatial autocorrelation in the model residuals, al
 - **Proxy variables.** POI density measures where facilities are, not footfall, usage or opening hours, so its coefficients may partly reflect general urban intensity. Population density was a control, so coefficients are conditional on it.
 - **Spatial and temporal scope.** LSOAs may hide finer-scale variation, and results may change with a different unit (the modifiable areal unit problem). Findings apply to areas, not individuals or specific facilities. The data covers one year (2025) and one overall crime density measure, not crime types.
 - **No causal inference.** The cross-sectional design means results show associations only, and unobserved factors may contribute.
-
 **Future work:** add broader socioeconomic indicators (employment, education, housing, demographics), test other spatial units such as grids, analyse crime by category, add mobility or footfall data, and extend to multiple years.
 
 
