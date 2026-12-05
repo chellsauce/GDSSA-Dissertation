@@ -2,7 +2,9 @@
 ### Geography of Crime in South West England: Built-Environment and Socioeconomic Associations in A Spatial Regression Framework
 
 
-A lot of topics actually came into my mind during my MSc coursework when thinking about what I should do for my dissertation. But then when I was introduced about spatial dependency last year in one of my courses, I couldn't help but think that it's an interesting topic, and I was intrigued to investigate it more. So, here it is; a project examined the geographical distribution of recorded crime across South West England and its associations with built-environment and socioeconomic characteristics.
+I became interested in this topic after learning about spatial dependency during my MSc coursework. This project examines how built-environment characteristics and socioeconomic deprivation are associated with recorded crime density across 3,406 LSOAs in South West England, using spatial regression to account for spatial dependence between neighbouring areas.
+
+**Headline result:** Crime density is strongly spatially clustered, and built-environment variables explained more variation than income deprivation alone.
 
 Several study highlights:
 
@@ -15,9 +17,11 @@ Several study highlights:
 
 ## Project Overview
 
-As we may know, crime is not distributed evenly across geographical areas. Differences in the built environment, land use, accessibility and socioeconomic conditions may be associated with variations in crime patterns. This project investigates the geography of recorded crime across South West England, exploring how built-environment characteristics and socioeconomic conditions are associated with crime density. Using spatial data integration, exploratory spatial analysis and spatial regression techniques, the research examines geographical patterns and accounts for spatial dependence between neighbouring areas.
+Crime is not evenly distributed across space, and differences in the built environment and socioeconomic conditions may be associated with these patterns. The project combines crime, built-environment and deprivation data at LSOA level, explores their spatial patterns, and then compares OLS with spatial regression models to account for dependence between neighbouring areas.
 
-The analysis itself focuses on understanding these spatial associations rather than establishing causal effects.
+The project asks two things: how crime density is spatially distributed across South West England, and how much built-environment characteristics and income deprivation explain its variation once spatial dependence is accounted for. 
+
+The analysis focuses on understanding spatial associations, not on establishing causal effects.
 
 ## Study Area
 
@@ -59,7 +63,12 @@ Exploratory analysis was conducted to understand the spatial and statistical dis
 
 #### Descriptive Statistics
 
-The descriptive statistics [descriptive statistics](folders/images/descriptive_stats.png) (click for the figure) detail the spread of the data. Based on the that, most of the variables have high positive skewness. In order to regulate the highly irregular distribution of some variables, a variable transformation is carried out, which will be explained later.
+The descriptive statistics [descriptive statistics](folders/images/descriptive_stats.png) detail the spread of the data. Based on the that, most of the variables have high positive skewness. In order to regulate the highly irregular distribution of some variables, a variable transformation is carried out with log transformation, log(1+x), denote by log1p. See the transformation results below:
+
+<div align="center">
+  <img src="folders/images/hist_transformed2.png" alt="Exploratory analysis2" width="800">
+  <h4>Figure 2 - POI group variables & the crime density variable before and after transformation</h4>
+</div>
 
 #### Spatial Distribution
 
@@ -67,7 +76,7 @@ The spatial distribution of several variables is shown to identify potential pat
 
 <div align="center">
   <img src="folders/images/crime_public-infra_intersection_pop_density.png" alt="Four variables map" width="800">
-  <h4>Figure 2 - Spatial Distribution of Crime Density, Public Infrastructure POI Density, Intersection Density, and Population Density across South West England</h4>
+  <h4>Figure 3 - Spatial Distribution of Crime Density, Public Infrastructure POI Density, Intersection Density, and Population Density across South West England</h4>
 </div>
 
 <br>
@@ -76,25 +85,14 @@ Then the spatial autocorrelation of the dependent variable is visualized with LI
 
 <div align="center">
   <img src="folders/images/lisa_map-diss.png" alt="Spatial_autocorrelation" width="800">
-  <h4>Figure 3 - LISA Map of Crime Density</h4>
+  <h4>Figure 4 - LISA Map of Crime Density</h4>
 </div>
 
 <br>
 
-#### Data Transformation
-
-As mentioned above, most of the variables have high positive skewness. A variable transformation is carried out with log transformation, log(1+x), denote by log1p.
-
-Here is the transformation result.
-
-<div align="center">
-  <img src="folders/images/hist_transformed2.png" alt="Exploratory analysis2" width="800">
-  <h4>Figure 4 - POI group variables & the crime density variable before and after transformation</h4>
-</div>
-
 ### Feature Selection
 
-A multicollinearity test was then carried out with [Pearson correlation heatmap](folders/images/descriptive_stats.png) and VIF. The consideration for feature selection was based on those tests results, which you can check it out on the images folders.
+A multicollinearity test was then carried out with [Pearson correlation heatmap](folders/images/corr_mat.png) and [VIF](folders/images/VIF.png). The consideration for feature selection was based on those tests results.
 
 The independent variables selected to the dataset are POI groups (Intersection Density; Accommodation, Eating, and Drinking Density; Attractions Density; Education & Health Density; Manufacturing & Production Density; Public Infrastructure Density; Retail Density; Sport & Entertainment Density; Transport Density), Spatial Signatures subgroups (Urban Proportion & Suburban Proportion), Income Rank, and Population Density.
 
@@ -104,13 +102,13 @@ The modelling stage examined associations between crime density and the selected
 
 The analysis included:
 
-- Queen contiguity spatial weights to represent neighbourhood relationships between LSOAs.
-- Ordinary Least Squares (OLS) regression as a baseline model.
-- Spatial Error Model (SEM) and Spatial Lag Model (SLM) as alternatives to OLS.
-- Model comparison using goodness-of-fit and information criteria.
+- Queen contiguity spatial weights to represent neighbourhood relationships between LSOAs,
+- Ordinary Least Squares (OLS) regression as a baseline model,
+- Spatial Error Model (SEM) and Spatial Lag Model (SLM) as alternatives to OLS,
+- Model comparison using goodness-of-fit and information criteria, and
 - Residual spatial autocorrelation assessment.
 
-From the figure below, OLS does not adequately account for spatial dependence, since its residual Moran's I is large (0.218). The spatial regression models, SLM and SEM, were therefore tested. The results were similar, but SEM gave smaller residual spatial autocorrelation, so it was selected for the blockwise comparison.
+From the figure below, OLS does not adequately account for spatial dependence, since its residual Moran's I is quite large (0.218). The spatial regression models, SLM and SEM, were therefore tested. The results were similar, but SEM gave smaller residual spatial autocorrelation, so it was selected for the blockwise comparison.
 
 <div align="center">
   <img src="folders/images/model_comparison2.png" alt="Regression Models comp" width="800">
@@ -137,7 +135,7 @@ From the figure above, it can be inferred that the combined model has the most i
 
 ## Key Findings
 
-- **Crime density is strongly spatially clustered.** Global Moran's I for (log-transformed) crime density is 0.7269. The LISA map shows Low-Low clusters across much of rural South West England and High-High clusters scattered along the big cities (Figure 3).
+- **Crime density is strongly spatially clustered.** Global Moran's I for (log-transformed) crime density is 0.7269. The LISA map shows Low-Low clusters across much of rural South West England and High-High clusters scattered along the big cities (Figure 4).
 - **OLS was not enough.** Residuals from the OLS baseline still showed significant positive spatial autocorrelation (Moran's I = 0.218), so the predictors did not capture all of the geographical structure in crime. The Spatial Error Model (SEM) fit best, though SLM gave similar results; SEM was chosen for its smaller residual autocorrelation.
 - **Built-environment variables explained more variation than Income Rank alone.** Compared with the control-only model, adding the built-environment block raised pseudo-R² from 0.59 to 0.91 (AIC 9,941.42 → 5,945.40) and reduced the spatial error coefficient from 0.74 to 0.48. Adding Income Rank alone raised pseudo-R² only to 0.64 (AIC 9,226.84). The combined model gave the best fit.
 - **Key predictors.** Public Infrastructure POI density had the largest positive standardised coefficient in the built-environment model (β = 0.33), followed by suburban proportion (β = 0.30). Once Income Rank was added, suburban proportion became the largest (β = 0.32) and Public Infrastructure POI dropped to β = 0.28, suggesting some overlap with socioeconomic variation (Figure 7).
@@ -163,4 +161,14 @@ From the figure above, it can be inferred that the combined model has the most i
 
 **Future work:** add broader socioeconomic indicators (employment, education, housing, demographics), test other spatial units such as grids, analyse crime by category, add mobility or footfall data, and extend to multiple years.
 
+## Repository Contents
 
+| File | Description |
+|---|---|
+| `disertation.ipynb` | Main analysis pipeline *(being tidied)* |
+| `analysis_regression - Copy.ipynb` | OLS, SEM/SLM and blockwise models *(being tidied)* |
+| `LSOA_aggregation - Copy.ipynb` | Aggregation of datasets to LSOA level |
+| `preprocessing` | Data preprocessing |
+| `folders/images` | Figures used in this README |
+
+*The notebooks are exploratory analysis code and have not been cleaned for reuse. I'm tidying the main pipeline and regression notebooks, and the data is not included because some of it is licence-restricted (Digimap).*
