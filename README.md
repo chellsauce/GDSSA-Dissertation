@@ -165,9 +165,9 @@ From the figure above, it can be inferred that the combined model has the most i
 
 | File | Description |
 |---|---|
-| `disertation.ipynb` | Main analysis pipeline *(being tidied)* |
+| `disertation.ipynb` | Initial datasets exploration |
 | `analysis_regression - Copy.ipynb` | OLS, SEM/SLM and blockwise models *(being tidied)* |
-| `LSOA_aggregation - Copy.ipynb` | Aggregation of datasets to LSOA level |
+| `LSOA_aggregation - Copy.ipynb` | Aggregation of datasets to LSOA level *(being tidied)* |
 | `preprocessing` | Data preprocessing |
 | `folders/images` | Figures used in this README |
 
